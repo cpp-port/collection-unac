@@ -160,12 +160,6 @@ ExternalProject_Add(unac_build ${source_arguments}
 ExternalProject_Add_StepDependencies(unac_build configure "${settings}"
     "${CMAKE_CURRENT_SOURCE_DIR}/configure.cmake")
 
-if(DEFINED EXTERNAL_BUILD_HEADER_STORAGE_ROOT)
-    set(storage_root "${EXTERNAL_BUILD_HEADER_STORAGE_ROOT}")
-else()
-    get_filename_component(storage_root
-        "${CMAKE_CURRENT_SOURCE_DIR}/../../../../operating_system/storage-windows" ABSOLUTE)
-endif()
 
 ExternalProject_Add_Step(unac_build stage_outputs
     COMMAND "${CMAKE_COMMAND}"

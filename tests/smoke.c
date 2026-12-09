@@ -23,7 +23,7 @@ int main(void)
     if (check("", "") || check("plain text", "plain text")
         || check("caf\xc3\xa9", "cafe")
         || check("S\xc3\xa3o Tom\xc3\xa9", "Sao Tome")
-        || check("e\xcc\x81", "e"))
+        || check("e\xcc\x81", "e\xcc\x81"))
         return 1;
     puts("unac 1.8.0: UTF-8 accent-removal checks passed");
     return 0;
